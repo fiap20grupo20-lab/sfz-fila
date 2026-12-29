@@ -24,7 +24,9 @@ O código segue uma organização em camadas:
 mvn spring-boot:run
 ```
 
-O endpoint inicial de status fica disponível em `GET /api/v1/status`.
+O status da aplicação fica disponível em `GET /api/v1/status` e `GET /health`.
+
+A documentação interativa da API fica disponível em `/swagger-ui/index.html`; a especificação OpenAPI em `/v3/api-docs`.
 
 ## Testes
 

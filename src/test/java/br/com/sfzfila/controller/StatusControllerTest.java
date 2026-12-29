@@ -24,4 +24,20 @@ class StatusControllerTest {
                 .andExpect(jsonPath("$.status").value("UP"))
                 .andExpect(jsonPath("$.application").value("sfz-fila"));
     }
+
+    @Test
+    void shouldReturnHealthStatus() throws Exception {
+        mockMvc.perform(get("/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"))
+                .andExpect(jsonPath("$.application").value("sfz-fila"));
+    }
+
+    @Test
+    void shouldExposeOpenApiDocumentation() throws Exception {
+        mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.info.title").value("Sus Fila Zero API"))
+                .andExpect(jsonPath("$.paths['/health'].get").exists());
+    }
 }
